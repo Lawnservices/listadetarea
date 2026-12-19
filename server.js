@@ -2,22 +2,22 @@ const express = require('express');
 const fs = require("fs");
 const path = require("path");
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Permite recibir JSON desde tu frontend
 app.use(express.json());
 
 // Sirve tu carpeta public (HTML, CSS, JS)
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.use((req, res, next) => {
-  const file = path.join(__dirname, "public", req.path + ".html");
-  if (fs.existsSync(file)) {
-    res.sendFile(file);
-  } else {
-    next();
-  }
-});
+// app.use((req, res, next) => {
+//   const file = path.join(__dirname, "public", req.path + ".html");
+//   if (fs.existsSync(file)) {
+//     res.sendFile(file);
+//   } else {
+//     next();
+//   }
+// });
 
 
 // ruta limpia
