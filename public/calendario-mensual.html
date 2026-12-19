@@ -153,6 +153,7 @@ body.modal-activo { overflow: hidden; }
 
 <main>
     <h1>Mi calendario mensual</h1>
+    <p id="cliente"></p>
     <p class="descripcion">
         Organiza tus citas, tareas, pagos y objetivos.
         Selecciona cualquier día para añadir un evento.
@@ -722,6 +723,11 @@ async function comprobarSesionCalendario() {
  
 window.addEventListener("pageshow", comprobarSesionCalendario);
 
+let cliente = document.getElementById('cliente');
+
+let clientes = localStorage.getItem('username');
+
+cliente.innerText = 'Bienvenido' + ' ' + clientes;
  
 </script>
 <script src="calendario.js"></script>
