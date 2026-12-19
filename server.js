@@ -37,6 +37,11 @@ app.get("/tareas", (req, res) => {
 app.get("/calendario", (req, res) => {
   res.sendFile(path.join(__dirname, "public/calendario-mensual.html"));
 });
+// index
+app.get('/index', (req, res) => {
+  res.sendFile(path.join(__dirname, "public/index.html"));
+});
+
 // Servidor funcionando
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
